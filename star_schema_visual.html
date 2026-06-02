@@ -13,178 +13,246 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             min-height: 100vh;
             padding: 40px 20px;
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 0 auto;
         }
 
         .header {
             text-align: center;
-            color: white;
             margin-bottom: 50px;
         }
 
         .header h1 {
             font-size: 2.5em;
+            color: #2c3e50;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
         }
 
         .header p {
             font-size: 1.1em;
-            opacity: 0.9;
+            color: #555;
         }
 
-        .schema-container {
-            background: white;
-            border-radius: 20px;
-            padding: 50px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            margin-bottom: 30px;
-        }
-
-        .diagram-title {
-            text-align: center;
-            color: #667eea;
-            font-size: 1.8em;
-            margin-bottom: 40px;
-            font-weight: bold;
-        }
-
-        .schema-diagram {
+        .star-schema {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(5, 1fr);
             gap: 30px;
-            align-items: center;
-            justify-items: center;
+            min-height: 800px;
             margin-bottom: 60px;
             position: relative;
         }
 
-        .table-box {
-            background: white;
+        /* TABLA CENTRAL DE HECHOS */
+        .fact-table {
+            grid-column: 2 / 5;
+            grid-row: 2 / 5;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border-left: 5px solid #667eea;
-            min-width: 200px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border: 3px solid #ffc107;
+            position: relative;
+            z-index: 10;
+        }
+
+        .fact-table::before {
+            content: "⭐";
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3em;
+            z-index: 20;
+        }
+
+        .fact-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #ffc107;
+        }
+
+        .fact-table ul {
+            list-style: none;
+            color: #e0e0e0;
+            font-size: 0.95em;
+            line-height: 2;
+        }
+
+        .fact-table li {
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .fact-table li:last-child {
+            border-bottom: none;
+        }
+
+        .pk-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .fk-badge {
+            background: #4dabf7;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        /* TABLAS DIMENSIONES */
+        .dimension-table {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-top: 5px solid #2c3e50;
             transition: all 0.3s ease;
             position: relative;
         }
 
-        .table-box:hover {
-            transform: translateY(-10px);
+        .dimension-table:hover {
+            transform: translateY(-5px);
             box-shadow: 0 15px 40px rgba(0,0,0,0.2);
         }
 
-        .table-box.fact-table {
-            grid-column: 3;
-            grid-row: 2;
-            border-left-color: #ff6b6b;
-            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
-            padding: 30px;
-            min-width: 250px;
+        /* Posiciones específicas de dimensiones */
+        .dim-producto {
+            grid-column: 1;
+            grid-row: 1 / 3;
+            border-top-color: #17a2b8;
         }
 
-        .table-box.fact-table::before {
-            content: "⭐";
-            position: absolute;
-            font-size: 2.5em;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
+        .dim-fecha {
+            grid-column: 5;
+            grid-row: 1 / 3;
+            border-top-color: #6f42c1;
         }
 
-        .table-box.dimension-table {
-            border-left-color: #4dabf7;
+        .dim-vendedor {
+            grid-column: 5;
+            grid-row: 4 / 6;
+            border-top-color: #e83e8c;
         }
 
-        .table-title {
+        .dim-ubicacion {
+            grid-column: 1;
+            grid-row: 4 / 6;
+            border-top-color: #fd7e14;
+        }
+
+        .dim-header {
+            font-size: 1.2em;
             font-weight: bold;
-            color: #333;
-            margin-bottom: 15px;
-            font-size: 1.1em;
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 15px;
         }
 
-        .table-title .icon {
-            font-size: 1.3em;
+        .dim-header .icon {
+            font-size: 1.4em;
         }
 
-        .table-fields {
+        .dimension-table ul {
             list-style: none;
-            font-size: 0.9em;
-            line-height: 1.8;
-        }
-
-        .table-fields li {
-            padding: 5px 0;
-            border-bottom: 1px solid #f0f0f0;
             color: #555;
+            font-size: 0.9em;
+            line-height: 2;
         }
 
-        .table-fields li:last-child {
-            border-bottom: none;
+        .dimension-table li {
+            padding: 5px 0;
+            color: #666;
         }
 
-        .pk {
-            color: #ff6b6b;
+        .dimension-table li::before {
+            content: "•";
+            margin-right: 8px;
             font-weight: bold;
+            color: #2c3e50;
         }
 
-        .fk {
-            color: #4dabf7;
-            font-weight: bold;
-        }
-
-        .field-name {
-            color: #333;
-            font-weight: 600;
-        }
-
-        /* Posiciones de las tablas dimensionales */
-        .table-box:nth-child(1) { grid-column: 1; grid-row: 1; }
-        .table-box:nth-child(2) { grid-column: 1; grid-row: 3; }
-        .table-box:nth-child(3) { grid-column: 5; grid-row: 1; }
-        .table-box:nth-child(4) { grid-column: 5; grid-row: 3; }
-
-        /* Líneas de conexión */
-        .schema-diagram::before,
-        .schema-diagram::after {
-            content: "";
+        /* LÍNEAS DE CONEXIÓN */
+        svg {
             position: absolute;
-            background: linear-gradient(to right, #4dabf7, #667eea);
-            z-index: -1;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
         }
 
-        /* Tabla de Detalle */
+        .connection-line {
+            stroke: #ffc107;
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 5,5;
+            opacity: 0.6;
+        }
+
+        /* SECCIÓN DETALLE */
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin: 60px 0 30px 0;
+            font-weight: bold;
+            border-left: 5px solid #2c3e50;
+            padding-left: 15px;
+        }
+
         .detail-tables {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
             gap: 30px;
-            margin-top: 40px;
+            margin-bottom: 40px;
         }
 
         .detail-table {
             background: white;
-            border-radius: 15px;
+            border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .detail-table:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
         }
 
         .table-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
             color: white;
             padding: 20px;
             font-weight: bold;
-            font-size: 1.1em;
+            font-size: 1em;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -200,15 +268,16 @@
             padding: 15px;
             text-align: left;
             font-weight: 600;
-            color: #333;
-            border-bottom: 2px solid #667eea;
-            font-size: 0.95em;
+            color: #2c3e50;
+            border-bottom: 2px solid #2c3e50;
+            font-size: 0.9em;
         }
 
         tbody td {
             padding: 12px 15px;
             border-bottom: 1px solid #e9ecef;
             color: #555;
+            font-size: 0.9em;
         }
 
         tbody tr:hover {
@@ -222,8 +291,8 @@
         .badge {
             display: inline-block;
             padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.85em;
+            border-radius: 4px;
+            font-size: 0.8em;
             font-weight: 600;
         }
 
@@ -237,21 +306,12 @@
             color: #4dabf7;
         }
 
-        .section-title {
-            color: #333;
-            font-size: 1.5em;
-            margin: 40px 0 20px 0;
-            font-weight: bold;
-            border-left: 5px solid #667eea;
-            padding-left: 15px;
-        }
-
         .metrics-table {
             background: white;
-            border-radius: 15px;
+            border-radius: 12px;
             padding: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            margin-top: 20px;
+            margin-bottom: 40px;
         }
 
         .metrics-table table {
@@ -263,49 +323,38 @@
         }
 
         .metrics-value {
-            color: #667eea;
+            color: #2c3e50;
             font-weight: bold;
             font-size: 1.05em;
         }
 
-        .relationship {
+        .footer {
             text-align: center;
-            margin: 30px 0;
-            color: #667eea;
-            font-weight: bold;
+            color: #666;
+            margin-top: 40px;
             font-size: 0.95em;
         }
 
-        .relationship-box {
-            background: #f0f4ff;
-            padding: 20px;
-            border-radius: 10px;
-            border: 2px solid #667eea;
-            margin: 20px 0;
-        }
-
         @media (max-width: 1024px) {
-            .schema-diagram {
+            .star-schema {
                 grid-template-columns: 1fr;
-                gap: 20px;
+                grid-template-rows: auto;
+                min-height: auto;
             }
 
-            .table-box {
+            .fact-table,
+            .dimension-table {
                 grid-column: 1 !important;
                 grid-row: auto !important;
             }
 
-            .table-box.fact-table {
+            .fact-table {
                 order: -1;
             }
-        }
 
-        .footer {
-            text-align: center;
-            color: white;
-            margin-top: 40px;
-            font-size: 0.95em;
-            opacity: 0.9;
+            svg {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -317,101 +366,103 @@
             <p>Dashboard de Ventas - Marzo 2025</p>
         </div>
 
-        <!-- SCHEMA VISUAL -->
-        <div class="schema-container">
-            <div class="diagram-title">Arquitectura del Modelo</div>
-            
-            <div class="schema-diagram">
-                <!-- DIM_FECHA -->
-                <div class="table-box dimension-table">
-                    <div class="table-title">
-                        <span class="icon">📅</span>
-                        <span>DIM_FECHA</span>
-                    </div>
-                    <ul class="table-fields">
-                        <li><span class="pk">🔑 fecha_id</span> (PK)</li>
-                        <li><span class="field-name">• fecha</span></li>
-                        <li><span class="field-name">• día</span></li>
-                        <li><span class="field-name">• mes</span></li>
-                        <li><span class="field-name">• año</span></li>
-                        <li><span class="field-name">• trimestre</span></li>
-                    </ul>
-                </div>
+        <!-- STAR SCHEMA VISUAL -->
+        <div class="star-schema">
+            <!-- SVG PARA LÍNEAS DE CONEXIÓN -->
+            <svg viewBox="0 0 1600 800">
+                <!-- Línea de DIM_PRODUCTO a FCT_VENTAS -->
+                <line class="connection-line" x1="283" y1="200" x2="380" y2="320" />
+                
+                <!-- Línea de DIM_FECHA a FCT_VENTAS -->
+                <line class="connection-line" x1="1317" y1="200" x2="1220" y2="320" />
+                
+                <!-- Línea de DIM_UBICACION a FCT_VENTAS -->
+                <line class="connection-line" x1="283" y1="600" x2="380" y2="480" />
+                
+                <!-- Línea de DIM_VENDEDOR a FCT_VENTAS -->
+                <line class="connection-line" x1="1317" y1="600" x2="1220" y2="480" />
+            </svg>
 
-                <!-- DIM_VENDEDOR -->
-                <div class="table-box dimension-table">
-                    <div class="table-title">
-                        <span class="icon">👤</span>
-                        <span>DIM_VENDEDOR</span>
-                    </div>
-                    <ul class="table-fields">
-                        <li><span class="pk">🔑 vendedor_id</span> (PK)</li>
-                        <li><span class="field-name">• nombre</span></li>
-                        <li><span class="field-name">• región</span></li>
-                        <li><span class="field-name">• estado</span></li>
-                    </ul>
+            <!-- TABLA DE HECHOS (CENTRO) -->
+            <div class="fact-table">
+                <div class="fact-header">
+                    💰 FCT_VENTAS
                 </div>
-
-                <!-- FCT_VENTAS (TABLA DE HECHOS) -->
-                <div class="table-box fact-table">
-                    <div class="table-title">
-                        <span class="icon">💰</span>
-                        <span>FCT_VENTAS</span>
-                    </div>
-                    <ul class="table-fields">
-                        <li><span class="pk">🔑 venta_id</span> (PK)</li>
-                        <li><span class="fk">🔗 fecha_id</span> (FK)</li>
-                        <li><span class="fk">🔗 vendedor_id</span> (FK)</li>
-                        <li><span class="fk">🔗 producto_id</span> (FK)</li>
-                        <li><span class="fk">🔗 ubicacion_id</span> (FK)</li>
-                        <li><span class="field-name">• cantidad</span></li>
-                        <li><span class="field-name">• precio_unitario</span></li>
-                        <li><span class="field-name">• total_venta</span></li>
-                    </ul>
-                </div>
-
-                <!-- DIM_PRODUCTO -->
-                <div class="table-box dimension-table">
-                    <div class="table-title">
-                        <span class="icon">📦</span>
-                        <span>DIM_PRODUCTO</span>
-                    </div>
-                    <ul class="table-fields">
-                        <li><span class="pk">🔑 producto_id</span> (PK)</li>
-                        <li><span class="field-name">• nombre</span></li>
-                        <li><span class="field-name">• categoría</span></li>
-                        <li><span class="field-name">• precio_base</span></li>
-                        <li><span class="field-name">• unidad</span></li>
-                    </ul>
-                </div>
-
-                <!-- DIM_UBICACION -->
-                <div class="table-box dimension-table">
-                    <div class="table-title">
-                        <span class="icon">🌍</span>
-                        <span>DIM_UBICACION</span>
-                    </div>
-                    <ul class="table-fields">
-                        <li><span class="pk">🔑 ubicacion_id</span> (PK)</li>
-                        <li><span class="field-name">• ciudad</span></li>
-                        <li><span class="field-name">• departamento</span></li>
-                        <li><span class="field-name">• país</span></li>
-                        <li><span class="field-name">• región</span></li>
-                    </ul>
-                </div>
+                <ul>
+                    <li><span class="pk-badge">PK</span> IDVenta</li>
+                    <li><span class="fk-badge">FK</span> IDFecha</li>
+                    <li><span class="fk-badge">FK</span> IDVendedor</li>
+                    <li><span class="fk-badge">FK</span> IDProducto</li>
+                    <li><span class="fk-badge">FK</span> IDUbicacion</li>
+                    <li>• Cantidad</li>
+                    <li>• Precio Unitario</li>
+                    <li>• Total Venta</li>
+                </ul>
             </div>
 
-            <!-- RELACIONES -->
-            <div class="relationship-box">
-                <h3>🔗 Relaciones de Integridad Referencial</h3>
-                <div class="relationship">✓ DIM_FECHA (1) → (M) FCT_VENTAS</div>
-                <div class="relationship">✓ DIM_VENDEDOR (1) → (M) FCT_VENTAS</div>
-                <div class="relationship">✓ DIM_PRODUCTO (1) → (M) FCT_VENTAS</div>
-                <div class="relationship">✓ DIM_UBICACION (1) → (M) FCT_VENTAS</div>
+            <!-- DIM_PRODUCTO (IZQUIERDA ARRIBA) -->
+            <div class="dimension-table dim-producto">
+                <div class="dim-header">
+                    <span class="icon">📦</span>
+                    DIM_PRODUCTO
+                </div>
+                <ul>
+                    <li>IDProducto</li>
+                    <li>Nombre</li>
+                    <li>Categoría</li>
+                    <li>Precio Base</li>
+                    <li>Unidad</li>
+                </ul>
+            </div>
+
+            <!-- DIM_FECHA (DERECHA ARRIBA) -->
+            <div class="dimension-table dim-fecha">
+                <div class="dim-header">
+                    <span class="icon">📅</span>
+                    DIM_FECHA
+                </div>
+                <ul>
+                    <li>IDFecha</li>
+                    <li>Fecha</li>
+                    <li>Día</li>
+                    <li>Mes</li>
+                    <li>Trimestre</li>
+                    <li>Año</li>
+                </ul>
+            </div>
+
+            <!-- DIM_UBICACION (IZQUIERDA ABAJO) -->
+            <div class="dimension-table dim-ubicacion">
+                <div class="dim-header">
+                    <span class="icon">🌍</span>
+                    DIM_UBICACION
+                </div>
+                <ul>
+                    <li>IDUbicacion</li>
+                    <li>Ciudad</li>
+                    <li>Departamento</li>
+                    <li>País</li>
+                    <li>Región</li>
+                </ul>
+            </div>
+
+            <!-- DIM_VENDEDOR (DERECHA ABAJO) -->
+            <div class="dimension-table dim-vendedor">
+                <div class="dim-header">
+                    <span class="icon">👤</span>
+                    DIM_VENDEDOR
+                </div>
+                <ul>
+                    <li>IDVendedor</li>
+                    <li>Nombre</li>
+                    <li>Región</li>
+                    <li>Estado</li>
+                    <li>Meta</li>
+                </ul>
             </div>
         </div>
 
-        <!-- DETALLE DE TABLAS -->
+        <!-- SECCIÓN DETALLADA DE TABLAS -->
         <h2 class="section-title">📋 Estructura Detallada de las Tablas</h2>
 
         <div class="detail-tables">
@@ -430,42 +481,42 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><span class="badge pk">PK</span> venta_id</td>
+                            <td><span class="badge pk">PK</span> IDVenta</td>
                             <td>INT</td>
                             <td>Único, Auto</td>
                         </tr>
                         <tr>
-                            <td><span class="badge fk">FK</span> fecha_id</td>
+                            <td><span class="badge fk">FK</span> IDFecha</td>
                             <td>INT</td>
                             <td>No nulo</td>
                         </tr>
                         <tr>
-                            <td><span class="badge fk">FK</span> vendedor_id</td>
+                            <td><span class="badge fk">FK</span> IDVendedor</td>
                             <td>INT</td>
                             <td>No nulo</td>
                         </tr>
                         <tr>
-                            <td><span class="badge fk">FK</span> producto_id</td>
+                            <td><span class="badge fk">FK</span> IDProducto</td>
                             <td>INT</td>
                             <td>No nulo</td>
                         </tr>
                         <tr>
-                            <td><span class="badge fk">FK</span> ubicacion_id</td>
+                            <td><span class="badge fk">FK</span> IDUbicacion</td>
                             <td>INT</td>
                             <td>No nulo</td>
                         </tr>
                         <tr>
-                            <td>cantidad</td>
+                            <td>Cantidad</td>
                             <td>INT</td>
                             <td>No nulo</td>
                         </tr>
                         <tr>
-                            <td>precio_unitario</td>
+                            <td>Precio Unitario</td>
                             <td>DECIMAL(10,2)</td>
                             <td>No nulo</td>
                         </tr>
                         <tr>
-                            <td>total_venta</td>
+                            <td>Total Venta</td>
                             <td>DECIMAL(10,2)</td>
                             <td>Calculado</td>
                         </tr>
@@ -488,24 +539,29 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><span class="badge pk">PK</span> vendedor_id</td>
+                            <td><span class="badge pk">PK</span> IDVendedor</td>
                             <td>INT</td>
                             <td>1</td>
                         </tr>
                         <tr>
-                            <td>nombre</td>
+                            <td>Nombre</td>
                             <td>VARCHAR(100)</td>
                             <td>Jean Carlos</td>
                         </tr>
                         <tr>
-                            <td>región</td>
+                            <td>Región</td>
                             <td>VARCHAR(50)</td>
                             <td>Centro</td>
                         </tr>
                         <tr>
-                            <td>estado</td>
+                            <td>Estado</td>
                             <td>VARCHAR(20)</td>
                             <td>Activo</td>
+                        </tr>
+                        <tr>
+                            <td>Meta</td>
+                            <td>DECIMAL(10,2)</td>
+                            <td>5000.00</td>
                         </tr>
                     </tbody>
                 </table>
@@ -526,34 +582,34 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><span class="badge pk">PK</span> fecha_id</td>
+                            <td><span class="badge pk">PK</span> IDFecha</td>
                             <td>INT</td>
                             <td>20250301</td>
                         </tr>
                         <tr>
-                            <td>fecha</td>
+                            <td>Fecha</td>
                             <td>DATE</td>
                             <td>2025-03-01</td>
                         </tr>
                         <tr>
-                            <td>día</td>
+                            <td>Día</td>
                             <td>INT</td>
                             <td>1</td>
                         </tr>
                         <tr>
-                            <td>mes</td>
+                            <td>Mes</td>
                             <td>INT</td>
                             <td>3</td>
                         </tr>
                         <tr>
-                            <td>año</td>
-                            <td>INT</td>
-                            <td>2025</td>
-                        </tr>
-                        <tr>
-                            <td>trimestre</td>
+                            <td>Trimestre</td>
                             <td>VARCHAR(10)</td>
                             <td>Q1-2025</td>
+                        </tr>
+                        <tr>
+                            <td>Año</td>
+                            <td>INT</td>
+                            <td>2025</td>
                         </tr>
                     </tbody>
                 </table>
@@ -574,27 +630,27 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><span class="badge pk">PK</span> producto_id</td>
+                            <td><span class="badge pk">PK</span> IDProducto</td>
                             <td>INT</td>
                             <td>1</td>
                         </tr>
                         <tr>
-                            <td>nombre</td>
+                            <td>Nombre</td>
                             <td>VARCHAR(100)</td>
                             <td>Café</td>
                         </tr>
                         <tr>
-                            <td>categoría</td>
+                            <td>Categoría</td>
                             <td>VARCHAR(50)</td>
                             <td>Bebidas</td>
                         </tr>
                         <tr>
-                            <td>precio_base</td>
+                            <td>Precio Base</td>
                             <td>DECIMAL(10,2)</td>
                             <td>1.50</td>
                         </tr>
                         <tr>
-                            <td>unidad</td>
+                            <td>Unidad</td>
                             <td>VARCHAR(20)</td>
                             <td>kg</td>
                         </tr>
@@ -617,27 +673,27 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><span class="badge pk">PK</span> ubicacion_id</td>
+                            <td><span class="badge pk">PK</span> IDUbicacion</td>
                             <td>INT</td>
                             <td>1</td>
                         </tr>
                         <tr>
-                            <td>ciudad</td>
+                            <td>Ciudad</td>
                             <td>VARCHAR(100)</td>
                             <td>Bogotá</td>
                         </tr>
                         <tr>
-                            <td>departamento</td>
+                            <td>Departamento</td>
                             <td>VARCHAR(100)</td>
                             <td>Cundinamarca</td>
                         </tr>
                         <tr>
-                            <td>país</td>
+                            <td>País</td>
                             <td>VARCHAR(50)</td>
                             <td>Colombia</td>
                         </tr>
                         <tr>
-                            <td>región</td>
+                            <td>Región</td>
                             <td>VARCHAR(50)</td>
                             <td>Andina</td>
                         </tr>
@@ -646,7 +702,7 @@
             </div>
         </div>
 
-        <!-- MÉTRICAS CALCULABLES -->
+        <!-- MÉTRICAS -->
         <h2 class="section-title">📊 KPIs y Métricas Calculables</h2>
         <div class="metrics-table">
             <table>
@@ -661,37 +717,31 @@
                 <tbody>
                     <tr>
                         <td><strong>Total Revenue</strong></td>
-                        <td>SUM(FCT_VENTAS.total_venta)</td>
+                        <td>SUM(FCT_VENTAS.Total_Venta)</td>
                         <td class="metrics-value">$187.90</td>
                         <td>Agregada</td>
                     </tr>
                     <tr>
                         <td><strong>Total Units Sold</strong></td>
-                        <td>SUM(FCT_VENTAS.cantidad)</td>
+                        <td>SUM(FCT_VENTAS.Cantidad)</td>
                         <td class="metrics-value">82 unidades</td>
                         <td>Agregada</td>
                     </tr>
                     <tr>
                         <td><strong>Average Order Value</strong></td>
-                        <td>SUM(total_venta) / COUNT(venta_id)</td>
+                        <td>SUM(Total_Venta) / COUNT(IDVenta)</td>
                         <td class="metrics-value">$23.49</td>
                         <td>Ratio</td>
                     </tr>
                     <tr>
                         <td><strong>Revenue by Seller</strong></td>
-                        <td>SUM(FCT_VENTAS.total_venta) GROUP BY DIM_VENDEDOR</td>
+                        <td>SUM(FCT_VENTAS.Total_Venta) GROUP BY DIM_VENDEDOR</td>
                         <td class="metrics-value">Variable</td>
                         <td>Por Dimensión</td>
                     </tr>
                     <tr>
                         <td><strong>Revenue by Product</strong></td>
-                        <td>SUM(FCT_VENTAS.total_venta) GROUP BY DIM_PRODUCTO</td>
-                        <td class="metrics-value">Variable</td>
-                        <td>Por Dimensión</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Sales by Date</strong></td>
-                        <td>SUM(FCT_VENTAS.total_venta) GROUP BY DIM_FECHA</td>
+                        <td>SUM(FCT_VENTAS.Total_Venta) GROUP BY DIM_PRODUCTO</td>
                         <td class="metrics-value">Variable</td>
                         <td>Por Dimensión</td>
                     </tr>
