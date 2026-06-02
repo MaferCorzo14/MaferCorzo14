@@ -122,12 +122,6 @@
             border-color: #667eea;
         }
 
-        .btn-secondary.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-color: #667eea;
-        }
-
         /* KPIs SECTION */
         .kpis-section {
             display: grid;
@@ -245,23 +239,6 @@
 
         .chart-wrapper.donut {
             height: 350px;
-        }
-
-        /* COLORS PALETTE */
-        .color-primary {
-            color: #667eea;
-        }
-
-        .color-secondary {
-            color: #764ba2;
-        }
-
-        .color-accent {
-            color: #f093fb;
-        }
-
-        .color-light {
-            color: #4facfe;
         }
 
         /* LEGEND CUSTOM */
@@ -394,22 +371,6 @@
             cursor: help;
         }
 
-        .tooltip:hover::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            bottom: 125%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #2c3e50;
-            color: white;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-size: 0.85em;
-            white-space: nowrap;
-            z-index: 1000;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
         .info-icon {
             display: inline-block;
             width: 18px;
@@ -479,7 +440,7 @@
                         <span class="info-icon tooltip" data-tooltip="Suma de todas las ventas del período">?</span>
                     </span>
                 </div>
-                <div class="kpi-value" id="totalRevenue">$187.90</div>
+                <div class="kpi-value" id="totalRevenue">$0.00</div>
                 <div class="kpi-change">
                     ↑ +12.5% vs mes anterior
                 </div>
@@ -493,7 +454,7 @@
                         <span class="info-icon tooltip" data-tooltip="Cantidad total de productos vendidos">?</span>
                     </span>
                 </div>
-                <div class="kpi-value" id="totalUnits">82</div>
+                <div class="kpi-value" id="totalUnits">0</div>
                 <div class="kpi-change">
                     ↑ +8.3% vs mes anterior
                 </div>
@@ -507,7 +468,7 @@
                         <span class="info-icon tooltip" data-tooltip="Valor promedio por transacción">?</span>
                     </span>
                 </div>
-                <div class="kpi-value" id="aov">$23.49</div>
+                <div class="kpi-value" id="aov">$0.00</div>
                 <div class="kpi-change positive">
                     ↑ +5.2% vs mes anterior
                 </div>
@@ -521,10 +482,8 @@
                         <span class="info-icon tooltip" data-tooltip="Mayor ingreso generado por un vendedor">?</span>
                     </span>
                 </div>
-                <div class="kpi-value" id="topSeller">$165.40</div>
-                <div class="kpi-change">
-                    Liz Alva Torres (88.1%)
-                </div>
+                <div class="kpi-value" id="topSeller">$0.00</div>
+                <div class="kpi-change" id="topSellerName">Sin datos</div>
             </div>
         </div>
 
@@ -613,11 +572,13 @@
 
         // INICIALIZAR DASHBOARD
         function inicializarDashboard() {
+            console.log("Inicializando dashboard...");
             actualizarDashboard();
         }
 
         // ACTUALIZAR DATOS CON FILTROS
         function actualizarDashboard() {
+            console.log("Actualizando dashboard...");
             const vendedor = document.getElementById('vendedorFilter').value;
             const producto = document.getElementById('productoFilter').value;
 
@@ -637,6 +598,7 @@
                 return coincideVendedor && coincideProducto;
             });
 
+            console.log("Datos filtrados:", datosFiltrados);
             actualizarKPIs();
             actualizarGraficos();
             actualizarTabla();
@@ -644,19 +606,23 @@
 
         // ACTUALIZAR KPIs
         function actualizarKPIs() {
+            console.log("Actualizando KPIs...");
             const totalRevenue = datosFiltrados.reduce((sum, item) => sum + item.total, 0);
             const totalUnits = datosFiltrados.reduce((sum, item) => sum + item.cantidad, 0);
-            const aov = totalUnits > 0 ? (totalRevenue / datosFiltrados.length).toFixed(2) : 0;
+            const aov = datosFiltrados.length > 0 ? (totalRevenue / datosFiltrados.length).toFixed(2) : 0;
 
             document.getElementById('totalRevenue').textContent = '$' + totalRevenue.toFixed(2);
             document.getElementById('totalUnits').textContent = totalUnits;
             document.getElementById('aov').textContent = '$' + aov;
 
             const vendedorVentas = agruparPorVendedor();
-            const topVendedor = Object.entries(vendedorVentas).reduce((a, b) => 
-                a[1].total > b[1].total ? a : b
-            );
-            document.getElementById('topSeller').textContent = '$' + topVendedor[1].total.toFixed(2);
+            if (Object.keys(vendedorVentas).length > 0) {
+                const topVendedor = Object.entries(vendedorVentas).reduce((a, b) => 
+                    a[1].total > b[1].total ? a : b
+                );
+                document.getElementById('topSeller').textContent = '$' + topVendedor[1].total.toFixed(2);
+                document.getElementById('topSellerName').textContent = topVendedor[0] + ' (' + (topVendedor[1].total / totalRevenue * 100).toFixed(1) + '%)';
+            }
         }
 
         // AGRUPAR POR VENDEDOR
@@ -684,17 +650,19 @@
 
         // AGRUPAR POR FECHA
         function agruparPorFecha() {
-            return datosFiltrados.reduce((acc, item) => {
-                if (!acc[item.fecha]) {
-                    acc[item.fecha] = 0;
+            const agrupado = {};
+            datosFiltrados.forEach(item => {
+                if (!agrupado[item.fecha]) {
+                    agrupado[item.fecha] = 0;
                 }
-                acc[item.fecha] += item.total;
-                return acc;
-            }, {});
+                agrupado[item.fecha] += item.total;
+            });
+            return agrupado;
         }
 
         // ACTUALIZAR GRÁFICOS
         function actualizarGraficos() {
+            console.log("Actualizando gráficos...");
             actualizarGraficoTendencia();
             actualizarGraficoVendedores();
             actualizarGraficoProductos();
@@ -702,16 +670,20 @@
 
         // GRÁFICO TENDENCIA
         function actualizarGraficoTendencia() {
-            const fechas = datosFiltrados.map(item => item.fecha);
-            const fechasUnicas = [...new Set(fechas)];
-            const ventas = fechasUnicas.map(fecha => {
-                return datosFiltrados.filter(item => item.fecha === fecha)
-                    .reduce((sum, item) => sum + item.total, 0);
-            });
+            console.log("Actualizando gráfico tendencia...");
+            
+            const fechasAgrupadas = agruparPorFecha();
+            const fechasUnicas = Object.keys(fechasAgrupadas).sort();
+            const ventas = fechasUnicas.map(fecha => fechasAgrupadas[fecha]);
+
+            console.log("Fechas:", fechasUnicas);
+            console.log("Ventas:", ventas);
 
             const ctx = document.getElementById('trendChart').getContext('2d');
             
-            if (chartInstances.trend) chartInstances.trend.destroy();
+            if (chartInstances.trend) {
+                chartInstances.trend.destroy();
+            }
             
             chartInstances.trend = new Chart(ctx, {
                 type: 'line',
@@ -754,6 +726,8 @@
 
         // GRÁFICO VENDEDORES
         function actualizarGraficoVendedores() {
+            console.log("Actualizando gráfico vendedores...");
+            
             const vendedoresData = agruparPorVendedor();
             const labels = Object.keys(vendedoresData);
             const data = labels.map(v => vendedoresData[v].total);
@@ -762,7 +736,9 @@
             
             const ctx = document.getElementById('vendedorChart').getContext('2d');
             
-            if (chartInstances.vendedor) chartInstances.vendedor.destroy();
+            if (chartInstances.vendedor) {
+                chartInstances.vendedor.destroy();
+            }
             
             chartInstances.vendedor = new Chart(ctx, {
                 type: 'doughnut',
@@ -788,17 +764,22 @@
 
             // Generar leyenda custom
             const totalVentas = data.reduce((a, b) => a + b, 0);
-            const legendHTML = labels.map((label, idx) => `
-                <div class="legend-item">
-                    <div class="legend-color" style="background: ${colors[idx]}"></div>
-                    <span>${label}: ${((data[idx] / totalVentas) * 100).toFixed(1)}%</span>
-                </div>
-            `).join('');
+            const legendHTML = labels.map((label, idx) => {
+                const porcentaje = totalVentas > 0 ? ((data[idx] / totalVentas) * 100).toFixed(1) : 0;
+                return `
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: ${colors[idx]}"></div>
+                        <span>${label}: ${porcentaje}%</span>
+                    </div>
+                `;
+            }).join('');
             document.getElementById('vendedorLegend').innerHTML = legendHTML;
         }
 
         // GRÁFICO PRODUCTOS
         function actualizarGraficoProductos() {
+            console.log("Actualizando gráfico productos...");
+            
             const productosData = agruparPorProducto();
             const labels = Object.keys(productosData);
             const data = labels.map(p => productosData[p]);
@@ -807,7 +788,9 @@
             
             const ctx = document.getElementById('productoChart').getContext('2d');
             
-            if (chartInstances.producto) chartInstances.producto.destroy();
+            if (chartInstances.producto) {
+                chartInstances.producto.destroy();
+            }
             
             chartInstances.producto = new Chart(ctx, {
                 type: 'doughnut',
@@ -833,17 +816,22 @@
 
             // Generar leyenda custom
             const totalUnidades = data.reduce((a, b) => a + b, 0);
-            const legendHTML = labels.map((label, idx) => `
-                <div class="legend-item">
-                    <div class="legend-color" style="background: ${colors[idx]}"></div>
-                    <span>${label}: ${data[idx]} (${((data[idx] / totalUnidades) * 100).toFixed(1)}%)</span>
-                </div>
-            `).join('');
+            const legendHTML = labels.map((label, idx) => {
+                const porcentaje = totalUnidades > 0 ? ((data[idx] / totalUnidades) * 100).toFixed(1) : 0;
+                return `
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: ${colors[idx]}"></div>
+                        <span>${label}: ${data[idx]} (${porcentaje}%)</span>
+                    </div>
+                `;
+            }).join('');
             document.getElementById('productoLegend').innerHTML = legendHTML;
         }
 
         // ACTUALIZAR TABLA
         function actualizarTabla() {
+            console.log("Actualizando tabla...");
+            
             const vendedoresData = agruparPorVendedor();
             const totalVentas = Object.values(vendedoresData).reduce((sum, v) => sum + v.total, 0);
             
@@ -852,7 +840,7 @@
                 vendedor: entry[0],
                 total: entry[1].total,
                 cantidad: entry[1].cantidad,
-                porcentaje: ((entry[1].total / totalVentas) * 100).toFixed(1)
+                porcentaje: totalVentas > 0 ? ((entry[1].total / totalVentas) * 100).toFixed(1) : 0
             }));
 
             ranking.sort((a, b) => b.total - a.total);
@@ -873,6 +861,7 @@
 
         // LIMPIAR FILTROS
         function limpiarFiltros() {
+            console.log("Limpiando filtros...");
             document.getElementById('vendedorFilter').value = 'todos';
             document.getElementById('productoFilter').value = 'todos';
             actualizarDashboard();
