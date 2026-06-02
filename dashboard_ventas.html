@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard de Ventas - Marzo 2025</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * {
             margin: 0;
@@ -37,11 +37,6 @@
             font-size: 2.2em;
             color: #2c3e50;
             margin-bottom: 5px;
-        }
-
-        .header p {
-            color: #666;
-            font-size: 1em;
         }
 
         .filters-section {
@@ -77,12 +72,6 @@
             cursor: pointer;
         }
 
-        select:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-
         .btn {
             padding: 10px 20px;
             border: none;
@@ -91,16 +80,6 @@
             cursor: pointer;
             transition: all 0.3s ease;
             font-size: 0.95em;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
         }
 
         .btn-secondary {
@@ -183,10 +162,13 @@
             padding: 25px;
             border-radius: 15px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+            min-height: 500px;
         }
 
         .chart-container.full-width {
             grid-column: 1 / -1;
+            min-height: 500px;
         }
 
         .chart-title {
@@ -196,14 +178,10 @@
             margin-bottom: 20px;
         }
 
-        .canvas-wrapper {
-            position: relative;
-            height: 400px;
-            width: 100%;
-        }
-
-        .canvas-wrapper.donut {
-            height: 350px;
+        canvas {
+            display: block !important;
+            max-width: 100%;
+            height: auto;
         }
 
         .legend {
@@ -286,13 +264,9 @@
             font-size: 0.9em;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
             .charts-section {
                 grid-template-columns: 1fr;
-            }
-
-            .kpis-section {
-                grid-template-columns: 1fr 1fr;
             }
         }
     </style>
@@ -309,7 +283,7 @@
             
             <div class="filter-item">
                 <label class="filter-label">Vendedor:</label>
-                <select id="vendedorFilter" onchange="aplicarFiltros()">
+                <select id="vendedorFilter">
                     <option value="todos">Todos los Vendedores</option>
                     <option value="liz">Liz Alva Torres</option>
                     <option value="jean">Jean Carlos</option>
@@ -319,7 +293,7 @@
 
             <div class="filter-item">
                 <label class="filter-label">Producto:</label>
-                <select id="productoFilter" onchange="aplicarFiltros()">
+                <select id="productoFilter">
                     <option value="todos">Todos los Productos</option>
                     <option value="cafe">Café</option>
                     <option value="leche">Leche</option>
@@ -377,24 +351,18 @@
         <div class="charts-section">
             <div class="chart-container full-width">
                 <h2 class="chart-title">📈 Tendencia de Ventas por Día - Marzo 2025</h2>
-                <div class="canvas-wrapper">
-                    <canvas id="trendChart"></canvas>
-                </div>
+                <canvas id="trendChart"></canvas>
             </div>
 
             <div class="chart-container">
                 <h2 class="chart-title">👥 Proporción de Ventas por Vendedor</h2>
-                <div class="canvas-wrapper donut">
-                    <canvas id="vendedorChart"></canvas>
-                </div>
+                <canvas id="vendedorChart"></canvas>
                 <div class="legend" id="vendedorLegend"></div>
             </div>
 
             <div class="chart-container">
                 <h2 class="chart-title">🎯 Proporción de Productos Vendidos</h2>
-                <div class="canvas-wrapper donut">
-                    <canvas id="productoChart"></canvas>
-                </div>
+                <canvas id="productoChart"></canvas>
                 <div class="legend" id="productoLegend"></div>
             </div>
         </div>
@@ -418,7 +386,7 @@
         </div>
 
         <div class="footer">
-            <p>✨ Dashboard Interactivo de Análisis de Ventas - Marzo 2025 | Datos actualizados al 08/03/2025</p>
+            <p>✨ Dashboard Interactivo de Análisis de Ventas - Marzo 2025</p>
         </div>
     </div>
 
@@ -435,13 +403,17 @@
         ];
 
         let datosFiltrados = [...datosOriginales];
-        let charts = {};
+        let chartInstance = {
+            trend: null,
+            vendedor: null,
+            producto: null
+        };
 
-        function aplicarFiltros() {
+        function obtenerDatosFiltrados() {
             const vendedor = document.getElementById('vendedorFilter').value;
             const producto = document.getElementById('productoFilter').value;
 
-            datosFiltrados = datosOriginales.filter(item => {
+            return datosOriginales.filter(item => {
                 const coincideVendedor = vendedor === 'todos' || 
                     (vendedor === 'liz' && item.vendedor === 'Liz Alva Torres') ||
                     (vendedor === 'jean' && item.vendedor === 'Jean Carlos') ||
@@ -456,15 +428,14 @@
 
                 return coincideVendedor && coincideProducto;
             });
-
-            actualizarDashboard();
         }
 
         function actualizarDashboard() {
+            datosFiltrados = obtenerDatosFiltrados();
             actualizarKPIs();
-            crearGraficoTendencia();
-            crearGraficoVendedores();
-            crearGraficoProductos();
+            dibujarGraficoTendencia();
+            dibujarGraficoVendedores();
+            dibujarGraficoProductos();
             actualizarTabla();
         }
 
@@ -483,7 +454,7 @@
                     a[1].total > b[1].total ? a : b
                 );
                 document.getElementById('topSeller').textContent = '$' + topVendedor[1].total.toFixed(2);
-                const porcentaje = ((topVendedor[1].total / totalRevenue) * 100).toFixed(1);
+                const porcentaje = totalRevenue > 0 ? ((topVendedor[1].total / totalRevenue) * 100).toFixed(1) : 0;
                 document.getElementById('topSellerName').textContent = topVendedor[0] + ' (' + porcentaje + '%)';
             }
         }
@@ -520,18 +491,17 @@
             return agrupado;
         }
 
-        function crearGraficoTendencia() {
+        function dibujarGraficoTendencia() {
+            if (chartInstance.trend) {
+                chartInstance.trend.destroy();
+            }
+
             const fechasAgrupadas = agruparPorFecha();
             const fechasUnicas = Object.keys(fechasAgrupadas).sort();
             const ventas = fechasUnicas.map(fecha => fechasAgrupadas[fecha]);
 
             const ctx = document.getElementById('trendChart').getContext('2d');
-            
-            if (charts.trend) {
-                charts.trend.destroy();
-            }
-            
-            charts.trend = new Chart(ctx, {
+            chartInstance.trend = new Chart(ctx, {
                 type: 'line',
                 data: {
                     labels: fechasUnicas,
@@ -543,7 +513,7 @@
                         borderWidth: 3,
                         fill: true,
                         tension: 0.4,
-                        pointRadius: 5,
+                        pointRadius: 6,
                         pointBackgroundColor: '#667eea',
                         pointBorderColor: '#fff',
                         pointBorderWidth: 2
@@ -551,10 +521,11 @@
                 },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: false,
+                    maintainAspectRatio: true,
                     plugins: {
                         legend: {
-                            display: false
+                            display: true,
+                            position: 'top'
                         }
                     },
                     scales: {
@@ -566,20 +537,18 @@
             });
         }
 
-        function crearGraficoVendedores() {
+        function dibujarGraficoVendedores() {
+            if (chartInstance.vendedor) {
+                chartInstance.vendedor.destroy();
+            }
+
             const vendedoresData = agruparPorVendedor();
             const labels = Object.keys(vendedoresData);
             const data = labels.map(v => vendedoresData[v].total);
-            
-            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe'];
-            
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#ff6b6b'];
+
             const ctx = document.getElementById('vendedorChart').getContext('2d');
-            
-            if (charts.vendedor) {
-                charts.vendedor.destroy();
-            }
-            
-            charts.vendedor = new Chart(ctx, {
+            chartInstance.vendedor = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
                     labels: labels,
@@ -592,7 +561,7 @@
                 },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: false,
+                    maintainAspectRatio: true,
                     plugins: {
                         legend: {
                             display: false
@@ -604,30 +573,23 @@
             const totalVentas = data.reduce((a, b) => a + b, 0);
             const legendHTML = labels.map((label, idx) => {
                 const porcentaje = totalVentas > 0 ? ((data[idx] / totalVentas) * 100).toFixed(1) : 0;
-                return `
-                    <div class="legend-item">
-                        <div class="legend-color" style="background: ${colors[idx]}"></div>
-                        <span>${label}: ${porcentaje}%</span>
-                    </div>
-                `;
+                return `<div class="legend-item"><div class="legend-color" style="background: ${colors[idx]}"></div><span>${label}: ${porcentaje}%</span></div>`;
             }).join('');
             document.getElementById('vendedorLegend').innerHTML = legendHTML;
         }
 
-        function crearGraficoProductos() {
+        function dibujarGraficoProductos() {
+            if (chartInstance.producto) {
+                chartInstance.producto.destroy();
+            }
+
             const productosData = agruparPorProducto();
             const labels = Object.keys(productosData);
             const data = labels.map(p => productosData[p]);
-            
             const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#ff6b6b'];
-            
+
             const ctx = document.getElementById('productoChart').getContext('2d');
-            
-            if (charts.producto) {
-                charts.producto.destroy();
-            }
-            
-            charts.producto = new Chart(ctx, {
+            chartInstance.producto = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
                     labels: labels,
@@ -640,7 +602,7 @@
                 },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: false,
+                    maintainAspectRatio: true,
                     plugins: {
                         legend: {
                             display: false
@@ -652,12 +614,7 @@
             const totalUnidades = data.reduce((a, b) => a + b, 0);
             const legendHTML = labels.map((label, idx) => {
                 const porcentaje = totalUnidades > 0 ? ((data[idx] / totalUnidades) * 100).toFixed(1) : 0;
-                return `
-                    <div class="legend-item">
-                        <div class="legend-color" style="background: ${colors[idx]}"></div>
-                        <span>${label}: ${data[idx]} (${porcentaje}%)</span>
-                    </div>
-                `;
+                return `<div class="legend-item"><div class="legend-color" style="background: ${colors[idx]}"></div><span>${label}: ${data[idx]} (${porcentaje}%)</span></div>`;
             }).join('');
             document.getElementById('productoLegend').innerHTML = legendHTML;
         }
@@ -666,8 +623,7 @@
             const vendedoresData = agruparPorVendedor();
             const totalVentas = Object.values(vendedoresData).reduce((sum, v) => sum + v.total, 0);
             
-            let ranking = Object.entries(vendedoresData).map((entry, idx) => ({
-                posicion: idx + 1,
+            let ranking = Object.entries(vendedoresData).map(entry => ({
                 vendedor: entry[0],
                 total: entry[1].total,
                 cantidad: entry[1].cantidad,
@@ -676,14 +632,14 @@
 
             ranking.sort((a, b) => b.total - a.total);
 
-            const tableHTML = ranking.map(item => `
+            const tableHTML = ranking.map((item, idx) => `
                 <tr>
-                    <td><span class="rank-badge ${item.posicion === 1 ? 'critical' : ''}">#${item.posicion}</span></td>
+                    <td><span class="rank-badge ${idx === 0 ? 'critical' : ''}">#${idx + 1}</span></td>
                     <td><strong>${item.vendedor}</strong></td>
                     <td>$${item.total.toFixed(2)}</td>
                     <td>${item.cantidad} unidades</td>
                     <td>${item.porcentaje}%</td>
-                    <td>${item.posicion === 1 ? '🔥 Top Vendedor' : '✓ Activo'}</td>
+                    <td>${idx === 0 ? '🔥 Top Vendedor' : '✓ Activo'}</td>
                 </tr>
             `).join('');
 
@@ -693,12 +649,13 @@
         function limpiarFiltros() {
             document.getElementById('vendedorFilter').value = 'todos';
             document.getElementById('productoFilter').value = 'todos';
-            aplicarFiltros();
+            actualizarDashboard();
         }
 
-        window.addEventListener('DOMContentLoaded', function() {
-            actualizarDashboard();
-        });
+        document.getElementById('vendedorFilter').addEventListener('change', actualizarDashboard);
+        document.getElementById('productoFilter').addEventListener('change', actualizarDashboard);
+
+        document.addEventListener('DOMContentLoaded', actualizarDashboard);
     </script>
 </body>
 </html>
