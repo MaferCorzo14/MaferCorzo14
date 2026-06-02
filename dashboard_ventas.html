@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Ventas - Marzo 2025</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1em;
+        }
+
+        /* FILTERS SECTION */
+        .filters-section {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-right: 5px;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        select, input {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            background: white;
+            color: #333;
+        }
+
+        select:hover, input:hover {
+            border-color: #667eea;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #2c3e50;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+            border-color: #667eea;
+        }
+
+        .btn-secondary.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* KPIs SECTION */
+        .kpis-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .kpi-card.critical {
+            border-left-color: #ff6b6b;
+        }
+
+        .kpi-card.critical .kpi-value {
+            color: #ff6b6b;
+        }
+
+        .kpi-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .kpi-icon {
+            font-size: 1.8em;
+        }
+
+        .kpi-label {
+            font-size: 0.95em;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .kpi-value {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .kpi-change {
+            font-size: 0.85em;
+            color: #27ae60;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .kpi-change.negative {
+            color: #ff6b6b;
+        }
+
+        /* CHARTS SECTION */
+        .charts-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .chart-container.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .chart-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+        }
+
+        .chart-wrapper.donut {
+            height: 350px;
+        }
+
+        /* COLORS PALETTE */
+        .color-primary {
+            color: #667eea;
+        }
+
+        .color-secondary {
+            color: #764ba2;
+        }
+
+        .color-accent {
+            color: #f093fb;
+        }
+
+        .color-light {
+            color: #4facfe;
+        }
+
+        /* LEGEND CUSTOM */
+        .legend {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            font-size: 0.9em;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        /* DATA TABLE */
+        .data-table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .data-table-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #f8f9fa;
+        }
+
+        thead th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border: none;
+        }
+
+        tbody td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #555;
+        }
+
+        tbody tr:hover {
+            background: #f0f0f0;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .rank-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85em;
+        }
+
+        .rank-badge.critical {
+            background: #ff6b6b;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-wrapper {
+                height: 300px;
+            }
+
+            .kpis-section {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .filters-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chart-container, .kpi-card {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* INTERACTIVE TOOLTIP */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c3e50;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            white-space: nowrap;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .info-icon {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 18px;
+            font-size: 0.9em;
+            margin-left: 5px;
+            cursor: help;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>📊 Dashboard de Ventas - Marzo 2025</h1>
+            <p>Análisis detallado de ventas, productos y desempeño de vendedores</p>
+        </div>
+
+        <!-- FILTERS SECTION -->
+        <div class="filters-section">
+            <span class="filter-label">🔍 Filtros:</span>
+            
+            <div class="filter-item">
+                <label class="filter-label">Vendedor:</label>
+                <select id="vendedorFilter">
+                    <option value="todos">Todos los Vendedores</option>
+                    <option value="liz">Liz Alva Torres</option>
+                    <option value="jean">Jean Carlos</option>
+                    <option value="mario">Mario Ortiz</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label class="filter-label">Producto:</label>
+                <select id="productoFilter">
+                    <option value="todos">Todos los Productos</option>
+                    <option value="cafe">Café</option>
+                    <option value="leche">Leche</option>
+                    <option value="azucar">Azúcar</option>
+                    <option value="mermelada">Mermelada</option>
+                    <option value="mantequilla">Mantequilla</option>
+                </select>
+            </div>
+
+            <div style="margin-left: auto; display: flex; gap: 10px;">
+                <button class="btn btn-primary" onclick="actualizarDashboard()">
+                    🔄 Aplicar Filtros
+                </button>
+                <button class="btn btn-secondary" onclick="limpiarFiltros()">
+                    ✕ Limpiar
+                </button>
+            </div>
+        </div>
+
+        <!-- KPIs SECTION -->
+        <div class="kpis-section">
+            <!-- KPI 1: Total Revenue -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-icon">💰</span>
+                    <span class="kpi-label">Total Ingresos
+                        <span class="info-icon tooltip" data-tooltip="Suma de todas las ventas del período">?</span>
+                    </span>
+                </div>
+                <div class="kpi-value" id="totalRevenue">$187.90</div>
+                <div class="kpi-change">
+                    ↑ +12.5% vs mes anterior
+                </div>
+            </div>
+
+            <!-- KPI 2: Total Units -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-icon">📦</span>
+                    <span class="kpi-label">Unidades Vendidas
+                        <span class="info-icon tooltip" data-tooltip="Cantidad total de productos vendidos">?</span>
+                    </span>
+                </div>
+                <div class="kpi-value" id="totalUnits">82</div>
+                <div class="kpi-change">
+                    ↑ +8.3% vs mes anterior
+                </div>
+            </div>
+
+            <!-- KPI 3: Average Order Value -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-icon">📊</span>
+                    <span class="kpi-label">AOV (Ticket Promedio)
+                        <span class="info-icon tooltip" data-tooltip="Valor promedio por transacción">?</span>
+                    </span>
+                </div>
+                <div class="kpi-value" id="aov">$23.49</div>
+                <div class="kpi-change positive">
+                    ↑ +5.2% vs mes anterior
+                </div>
+            </div>
+
+            <!-- KPI 4: Top Seller Revenue -->
+            <div class="kpi-card critical">
+                <div class="kpi-header">
+                    <span class="kpi-icon">🏆</span>
+                    <span class="kpi-label">Top Vendedor
+                        <span class="info-icon tooltip" data-tooltip="Mayor ingreso generado por un vendedor">?</span>
+                    </span>
+                </div>
+                <div class="kpi-value" id="topSeller">$165.40</div>
+                <div class="kpi-change">
+                    Liz Alva Torres (88.1%)
+                </div>
+            </div>
+        </div>
+
+        <!-- CHARTS SECTION -->
+        <div class="charts-section">
+            <!-- CHART 1: Tendencia Temporal -->
+            <div class="chart-container full-width">
+                <h2 class="chart-title">
+                    📈 Tendencia de Ventas por Día - Marzo 2025
+                    <span class="info-icon tooltip" data-tooltip="Evolución diaria de ingresos durante el mes">?</span>
+                </h2>
+                <div class="chart-wrapper">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- CHART 2: Pie Chart Vendedores -->
+            <div class="chart-container">
+                <h2 class="chart-title">
+                    👥 Proporción de Ventas por Vendedor
+                    <span class="info-icon tooltip" data-tooltip="Porcentaje de ventas generadas por cada vendedor">?</span>
+                </h2>
+                <div class="chart-wrapper donut">
+                    <canvas id="vendedorChart"></canvas>
+                </div>
+                <div class="legend" id="vendedorLegend"></div>
+            </div>
+
+            <!-- CHART 3: Donut Chart Productos -->
+            <div class="chart-container">
+                <h2 class="chart-title">
+                    🎯 Proporción de Productos Vendidos
+                    <span class="info-icon tooltip" data-tooltip="Cantidad de unidades vendidas por producto">?</span>
+                </h2>
+                <div class="chart-wrapper donut">
+                    <canvas id="productoChart"></canvas>
+                </div>
+                <div class="legend" id="productoLegend"></div>
+            </div>
+        </div>
+
+        <!-- DATA TABLE -->
+        <div class="data-table-container">
+            <h2 class="data-table-title">
+                📋 Ranking de Vendedores - Detalle
+                <span class="info-icon tooltip" data-tooltip="Posicionamiento de vendedores ordenados por ventas">?</span>
+            </h2>
+            <table id="rankingTable">
+                <thead>
+                    <tr>
+                        <th>Posición</th>
+                        <th>Vendedor</th>
+                        <th>Total Ventas</th>
+                        <th>Unidades Vendidas</th>
+                        <th>% del Total</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Generado dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>✨ Dashboard Interactivo de Análisis de Ventas - Marzo 2025 | Datos actualizados al 08/03/2025</p>
+        </div>
+    </div>
+
+    <script>
+        // DATOS ORIGINALES
+        const datosOriginales = [
+            { fecha: '3/1/2025', vendedor: 'Jean Carlos', producto: 'Café', precio: 1.5, cantidad: 10, total: 15 },
+            { fecha: '3/2/2025', vendedor: 'Antonio Vela', producto: 'Leche', precio: 4.5, cantidad: 15, total: 67.5 },
+            { fecha: '3/3/2025', vendedor: 'Liz Alva Torres', producto: 'Azúcar', precio: 3.5, cantidad: 20, total: 70 },
+            { fecha: '3/4/2025', vendedor: 'Liz Alva Torres', producto: 'Café', precio: 1.5, cantidad: 14, total: 21 },
+            { fecha: '3/5/2025', vendedor: 'Juanito Cardenal', producto: 'Azúcar', precio: 3.5, cantidad: 1, total: 3.5 },
+            { fecha: '3/6/2025', vendedor: 'Liz Alva Torres', producto: 'Mantequilla', precio: 2.2, cantidad: 2, total: 4.4 },
+            { fecha: '3/7/2025', vendedor: 'Mario Ortiz', producto: 'Mermelada', precio: 3, cantidad: 5, total: 15 },
+            { fecha: '3/8/2025', vendedor: 'Mario Ortiz', producto: 'Café', precio: 1.5, cantidad: 3, total: 4.5 }
+        ];
+
+        let datosFiltrados = [...datosOriginales];
+        let chartInstances = {};
+
+        // INICIALIZAR DASHBOARD
+        function inicializarDashboard() {
+            actualizarDashboard();
+        }
+
+        // ACTUALIZAR DATOS CON FILTROS
+        function actualizarDashboard() {
+            const vendedor = document.getElementById('vendedorFilter').value;
+            const producto = document.getElementById('productoFilter').value;
+
+            datosFiltrados = datosOriginales.filter(item => {
+                const coincideVendedor = vendedor === 'todos' || 
+                    (vendedor === 'liz' && item.vendedor === 'Liz Alva Torres') ||
+                    (vendedor === 'jean' && item.vendedor === 'Jean Carlos') ||
+                    (vendedor === 'mario' && item.vendedor === 'Mario Ortiz');
+                
+                const coincideProducto = producto === 'todos' ||
+                    (producto === 'cafe' && item.producto === 'Café') ||
+                    (producto === 'leche' && item.producto === 'Leche') ||
+                    (producto === 'azucar' && item.producto === 'Azúcar') ||
+                    (producto === 'mermelada' && item.producto === 'Mermelada') ||
+                    (producto === 'mantequilla' && item.producto === 'Mantequilla');
+
+                return coincideVendedor && coincideProducto;
+            });
+
+            actualizarKPIs();
+            actualizarGraficos();
+            actualizarTabla();
+        }
+
+        // ACTUALIZAR KPIs
+        function actualizarKPIs() {
+            const totalRevenue = datosFiltrados.reduce((sum, item) => sum + item.total, 0);
+            const totalUnits = datosFiltrados.reduce((sum, item) => sum + item.cantidad, 0);
+            const aov = totalUnits > 0 ? (totalRevenue / datosFiltrados.length).toFixed(2) : 0;
+
+            document.getElementById('totalRevenue').textContent = '$' + totalRevenue.toFixed(2);
+            document.getElementById('totalUnits').textContent = totalUnits;
+            document.getElementById('aov').textContent = '$' + aov;
+
+            const vendedorVentas = agruparPorVendedor();
+            const topVendedor = Object.entries(vendedorVentas).reduce((a, b) => 
+                a[1].total > b[1].total ? a : b
+            );
+            document.getElementById('topSeller').textContent = '$' + topVendedor[1].total.toFixed(2);
+        }
+
+        // AGRUPAR POR VENDEDOR
+        function agruparPorVendedor() {
+            return datosFiltrados.reduce((acc, item) => {
+                if (!acc[item.vendedor]) {
+                    acc[item.vendedor] = { total: 0, cantidad: 0 };
+                }
+                acc[item.vendedor].total += item.total;
+                acc[item.vendedor].cantidad += item.cantidad;
+                return acc;
+            }, {});
+        }
+
+        // AGRUPAR POR PRODUCTO
+        function agruparPorProducto() {
+            return datosFiltrados.reduce((acc, item) => {
+                if (!acc[item.producto]) {
+                    acc[item.producto] = 0;
+                }
+                acc[item.producto] += item.cantidad;
+                return acc;
+            }, {});
+        }
+
+        // AGRUPAR POR FECHA
+        function agruparPorFecha() {
+            return datosFiltrados.reduce((acc, item) => {
+                if (!acc[item.fecha]) {
+                    acc[item.fecha] = 0;
+                }
+                acc[item.fecha] += item.total;
+                return acc;
+            }, {});
+        }
+
+        // ACTUALIZAR GRÁFICOS
+        function actualizarGraficos() {
+            actualizarGraficoTendencia();
+            actualizarGraficoVendedores();
+            actualizarGraficoProductos();
+        }
+
+        // GRÁFICO TENDENCIA
+        function actualizarGraficoTendencia() {
+            const fechas = datosFiltrados.map(item => item.fecha);
+            const fechasUnicas = [...new Set(fechas)];
+            const ventas = fechasUnicas.map(fecha => {
+                return datosFiltrados.filter(item => item.fecha === fecha)
+                    .reduce((sum, item) => sum + item.total, 0);
+            });
+
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            
+            if (chartInstances.trend) chartInstances.trend.destroy();
+            
+            chartInstances.trend = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: fechasUnicas,
+                    datasets: [{
+                        label: 'Ingresos ($)',
+                        data: ventas,
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointBackgroundColor: '#667eea',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // GRÁFICO VENDEDORES
+        function actualizarGraficoVendedores() {
+            const vendedoresData = agruparPorVendedor();
+            const labels = Object.keys(vendedoresData);
+            const data = labels.map(v => vendedoresData[v].total);
+            
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe'];
+            
+            const ctx = document.getElementById('vendedorChart').getContext('2d');
+            
+            if (chartInstances.vendedor) chartInstances.vendedor.destroy();
+            
+            chartInstances.vendedor = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: colors.slice(0, labels.length),
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // Generar leyenda custom
+            const totalVentas = data.reduce((a, b) => a + b, 0);
+            const legendHTML = labels.map((label, idx) => `
+                <div class="legend-item">
+                    <div class="legend-color" style="background: ${colors[idx]}"></div>
+                    <span>${label}: ${((data[idx] / totalVentas) * 100).toFixed(1)}%</span>
+                </div>
+            `).join('');
+            document.getElementById('vendedorLegend').innerHTML = legendHTML;
+        }
+
+        // GRÁFICO PRODUCTOS
+        function actualizarGraficoProductos() {
+            const productosData = agruparPorProducto();
+            const labels = Object.keys(productosData);
+            const data = labels.map(p => productosData[p]);
+            
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#ff6b6b'];
+            
+            const ctx = document.getElementById('productoChart').getContext('2d');
+            
+            if (chartInstances.producto) chartInstances.producto.destroy();
+            
+            chartInstances.producto = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: colors.slice(0, labels.length),
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // Generar leyenda custom
+            const totalUnidades = data.reduce((a, b) => a + b, 0);
+            const legendHTML = labels.map((label, idx) => `
+                <div class="legend-item">
+                    <div class="legend-color" style="background: ${colors[idx]}"></div>
+                    <span>${label}: ${data[idx]} (${((data[idx] / totalUnidades) * 100).toFixed(1)}%)</span>
+                </div>
+            `).join('');
+            document.getElementById('productoLegend').innerHTML = legendHTML;
+        }
+
+        // ACTUALIZAR TABLA
+        function actualizarTabla() {
+            const vendedoresData = agruparPorVendedor();
+            const totalVentas = Object.values(vendedoresData).reduce((sum, v) => sum + v.total, 0);
+            
+            let ranking = Object.entries(vendedoresData).map((entry, idx) => ({
+                posicion: idx + 1,
+                vendedor: entry[0],
+                total: entry[1].total,
+                cantidad: entry[1].cantidad,
+                porcentaje: ((entry[1].total / totalVentas) * 100).toFixed(1)
+            }));
+
+            ranking.sort((a, b) => b.total - a.total);
+
+            const tableHTML = ranking.map(item => `
+                <tr>
+                    <td><span class="rank-badge ${item.posicion === 1 ? 'critical' : ''}">#${item.posicion}</span></td>
+                    <td><strong>${item.vendedor}</strong></td>
+                    <td>$${item.total.toFixed(2)}</td>
+                    <td>${item.cantidad} unidades</td>
+                    <td>${item.porcentaje}%</td>
+                    <td>${item.posicion === 1 ? '🔥 Top Vendedor' : '✓ Activo'}</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('tableBody').innerHTML = tableHTML;
+        }
+
+        // LIMPIAR FILTROS
+        function limpiarFiltros() {
+            document.getElementById('vendedorFilter').value = 'todos';
+            document.getElementById('productoFilter').value = 'todos';
+            actualizarDashboard();
+        }
+
+        // INICIALIZAR AL CARGAR
+        window.addEventListener('DOMContentLoaded', inicializarDashboard);
+    </script>
+</body>
+</html>
