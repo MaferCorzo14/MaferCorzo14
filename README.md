@@ -6,7 +6,7 @@
 
 ## About me
 
-Systems Engineering student (8th semester) focused on frontend development and software quality. I have experience building user-centered web applications and implementing testing strategies to ensure reliable products. Proficient in JavaScript, React, and Node.js, as well as functional and performance testing. I have led QA processes in academic projects, standing out for my organizational skills, teamwork, and problem-solving abilities. Currently training in cloud technologies and data analysis, with interest in developing professionally in software development environments.
+Systems Engineering student (9th semester) focused on frontend development and software quality. I have experience building user-centered web applications and implementing testing strategies to ensure reliable products. Proficient in JavaScript, React, and Node.js, as well as functional and performance testing. I have led QA processes in academic projects, standing out for my organizational skills, teamwork, and problem-solving abilities. Currently training in cloud technologies and data analysis, with interest in developing professionally in software development environments.
 
 ---
 
