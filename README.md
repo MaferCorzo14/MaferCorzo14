@@ -141,7 +141,6 @@ Systems Engineering student (9th semester) with hands-on experience in software 
 Cúcuta, Colombia
 
 ## 🌐 Let's Connect
-- **GitHub:** [@Tanke-soviet](https://github.com/Tanke-soviet)
 - **Email:** [mafercorzo1409@gmail.com]
 - **LinkedIn:** [https://www.linkedin.com/in/maria-fernanda-corzo-castro-79a37b351/?skipRedirect=true]
 
