@@ -1,148 +1,125 @@
-# 👋 Hi, I'm Maria Fernanda Corzo Castro
+# 👋 Hola, soy María Fernanda Corzo Castro
 
-**Fullstack Developer · Systems Engineering Student · Data & QA**
-
----
-
-## About me
-
-Systems Engineering student (9th semester) with hands-on experience in software development, data modeling, and QA. I work across the stack — designing backend architecture, building React interfaces, and validating everything with automated tests — while applying agile methodologies and AI tools to maximize operational efficiency. I also enjoy the data side of the work: cleaning relational sources, defining DAX measures, and turning them into dashboards that people actually use.
-
-**Currently learning:** AWS Cloud Architecting · TypeScript · AI agents with Copilot Studio
+**Desarrolladora Backend Junior · Estudiante de Ingeniería de Sistemas**
 
 ---
 
-## 💼 Experience & Skills
+## Sobre mí
 
-### **Fullstack Development**
+Estudiante de Ingeniería de Sistemas, enfocada en desarrollo backend y con proyección hacia la arquitectura de software. Trabajo con **desarrollo asistido por IA bajo especificación y verificación**: defino primero qué debe hacer el sistema, dirijo la construcción y reviso los resultados contra esa especificación, en lugar de pedir código suelto.
 
-- **[Corporate Event Management](https://github.com/vivianaorg/event-planner-frontend)** — Event planning platform
-  - Architecture planning under Scrum | Frontend Lead | QA
-  - Route validation with Postman, automated load testing with K6, continuous deployment on Render
-  - Stack: React, Node.js, Postman, K6, Figma, Render
- 
+**Aprendiendo actualmente:** AWS Cloud Architecting · Java con Spring Boot · Integración continua
 
-- **[Sige-KB — Hair & Nail Studio](https://github.com/JorgeForero02/sige-kb-react)** — Beauty services platform
-  - Frontend Developer | UX/UI Designer (Figma) | Reporting
-  - Mobile-first frontend, service logic, audit module, and an interactive dashboard with detailed charts
-  - Stack: React, Bootstrap, Postman, Figma, Render
+---
 
+## 💼 Proyectos
 
-- **[Academic Schedule Manager](https://github.com/MaferCorzo14/Front-Gestor-de-Horarios)** — Modular scheduling platform
-  - Fullstack Developer
-  - Conflict-detection algorithm for schedules, file uploads, JWT-secured endpoints, structured REST APIs
+### **Backend y Cloud**
+
+- **[comanda](https://github.com/MaferCorzo14/comanda)** — Sistema de pedidos y cola de cocina para restaurantes
+  - Cuatro reglas de negocio garantizadas en el servidor dentro de transacciones: una operación prohibida se rechaza aunque se envíe directamente por HTTP
+  - 16 rutas en cinco módulos sobre una arquitectura en capas, documentada en cuatro ADRs
+  - Bitácora de cada sesión con IA: qué se propuso, qué acepté o rechacé y qué quedó sin verificar
+  - Stack: Python, Flask, SQLite, Jinja2
+
+- **[Infraestructura como código en Google Cloud](https://github.com/MaferCorzo14/Terraform)** — Despliegue reproducible desde código
+  - Máquina virtual con nginx instalado por script de arranque e IP externa estática
+  - Firewall que abre únicamente el puerto 80 y estado remoto en un bucket de Cloud Storage
+  - Evidencias de cada fase, incluidas la detección de deriva y la corrección de un error de aplicación
+  - Stack: Terraform, GCP, nginx, Cloud Storage
+
+- **[Gestor de Horarios Académicos](https://github.com/MaferCorzo14/Front-Gestor-de-Horarios)** — Plataforma modular de horarios
+  - Algoritmo de detección y control de conflictos de horarios y carga de archivos
+  - Endpoints asegurados con JWT sobre APIs REST estructuradas
   - Stack: React, JavaScript, Python, JWT, Jest, Testing Library
 
+### **Trabajo en equipo**
 
-- **[App El Cerro](https://github.com/LindaValentinaBohorquez/frontend_app_el_cerro)** — Collaborative web application
-  - Frontend Developer
-  - Stack: React, JavaScript
-
-- **[Online Store](https://github.com/MaferCorzo14/MariaCorzo-ProyectoTienda-TalentoTech-)** — E-commerce project (Talento Tech / MinTIC)
-  - Solo project: product catalog, cart, and responsive layout
-  - Stack: HTML, CSS, JavaScript
-
-### **Data & Business Intelligence**
-
-- **Data Analysis & Visualization — Power BI**
-  - Cleaning and transformation of relational data (.xlsx)
-  - DAX measures and semantic models
-  - Interactive dashboards for results visualization
-
-
-### **QA & Testing**
-- Functional testing, unit testing, and automated performance testing
-- API validation with Postman; unit and integration tests with Jest and Testing Library
-- Load and stability testing with K6
-- Tools: Jira, Confluence, GitHub
-
-### **Design & UX/UI**
-- Interactive prototyping in Figma with a user-centered approach
-- Responsive, accessible interface design with React and Bootstrap
+- **[Gestión de Eventos Corporativos](https://github.com/vivianaorg/event-planner-frontend)** — Plataforma de planificación de eventos
+  - Planificación de arquitectura bajo Scrum | Frontend Lead | QA
+  - Validación de endpoints con Postman, pruebas de carga automatizadas con K6, despliegue continuo en Render
+  - Stack: React, Node.js, Postman, K6, Figma, Render
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Stack
 
-### **Languages**
+### **Lenguajes**
+![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=java&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=java&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square&logo=postgresql&logoColor=white)
 
-### **Frontend**
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34C26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white)
-
-### **Backend & DevOps**
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
+### **Backend**
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
+
+- APIs REST y autenticación con JWT
+- Arquitectura en capas y decisiones documentadas en ADRs
+
+### **Bases de datos**
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
+
+### **Cloud y DevOps**
+![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white)
+![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
 ![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black)
 
-### **QA & Tools**
+### **Pruebas**
 ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)
 ![Jest](https://img.shields.io/badge/Jest-C21325?style=flat-square&logo=jest&logoColor=white)
 ![K6](https://img.shields.io/badge/k6-7D64FF?style=flat-square&logo=k6&logoColor=white)
+
+### **Frontend y diseño**
+![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34C26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![Figma](https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white)
+
+### **Gestión**
 ![Jira](https://img.shields.io/badge/Jira-0052CC?style=flat-square&logo=jira&logoColor=white)
 ![Confluence](https://img.shields.io/badge/Confluence-172B4D?style=flat-square&logo=confluence&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
-
-### **Cloud & Data**
-![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square&logo=amazonaws&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
-![PowerBI](https://img.shields.io/badge/PowerBI-F2C811?style=flat-square&logo=powerbi&logoColor=black)
-![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoft-excel&logoColor=white)
-
-### **Databases & Architecture**
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-- Relational data modeling and backend architecture design
-- REST APIs and JWT authentication
-- UML diagrams
-
-## 🎓 Education & Certifications
-
-- **Systems Engineering** — Universidad Francisco de Paula Santander, Cúcuta (2022 II – Present, 9th semester)
-- **Building AI Agents with Microsoft Copilot Studio** — Platzi ✓
-- **Introduction to Docker** — DataCamp ✓
-- **Software Testing** — Universidad Francisco de Paula Santander ✓
-- **Intermediate Programming** — Talento Tech / MinTIC Colombia ✓
-- **Languages:** Spanish (Native) · English (B1)
 
 ---
 
-## 🎯 Key Strengths
+## 🎓 Formación y certificaciones
 
-- ✅ Fullstack development with React, Node.js, and REST APIs
-- ✅ Backend architecture and relational data modeling
-- ✅ Automated testing (Jest, K6, Postman) for reliable releases
-- ✅ Business intelligence: DAX, semantic models, interactive dashboards
-- ✅ Agile methodologies (Scrum) and team collaboration
-- ✅ Use of AI tools to speed up development and operations
-
----
-
-## 📚 Additional Skills
-
-- **Data & Insights:** Power BI, DAX, advanced Excel, SQL
-- **Project Management:** Jira, Confluence, GitHub, Scrum
-- **Testing:** Functional, unit, integration, performance
-- **Cloud & Deployment:** AWS, Docker, Render, Supabase
-- **Logical Design:** UML, relational databases
+- **Ingeniería de Sistemas** — Universidad Francisco de Paula Santander, Cúcuta (2022 II – Presente, IX semestre)
+- **Crear Agentes de IA con Microsoft Copilot Studio** — Platzi ✓
+- **Pruebas de Software (60 horas)** — Universidad Francisco de Paula Santander ✓
+- **Introducción a Docker** — DataCamp ✓
+- **Programación Intermedia** — Talento Tech / MinTIC Colombia ✓
+- **Idiomas:** Español (Nativo) · Inglés (A2, en proceso)
 
 ---
 
-## 📍 Location
+## 🎯 Fortalezas
+
+- ✅ Desarrollo backend con APIs REST y modelado de datos relacionales
+- ✅ Desarrollo asistido por IA bajo especificación y verificación
+- ✅ Infraestructura como código en la nube con Terraform
+- ✅ Pruebas automatizadas con Jest, K6 y Postman
+- ✅ Decisiones técnicas documentadas en ADRs
+- ✅ Metodologías ágiles (Scrum) y trabajo en equipo
+
+---
+
+## 📍 Ubicación
+
 Cúcuta, Colombia
 
-## 🌐 Let's Connect
-- **Email:** [mafercorzo1409@gmail.com]
-- **LinkedIn:** [https://www.linkedin.com/in/maria-fernanda-corzo-castro-79a37b351/?skipRedirect=true]
+## 🌐 Contacto
+
+- **Correo:** [mafercorzo1409@gmail.com](mailto:mafercorzo1409@gmail.com)
+- **LinkedIn:** [maria-fernanda-corzo-castro](https://www.linkedin.com/in/maria-fernanda-corzo-castro-79a37b351/)
 
 ---
-
