@@ -120,6 +120,6 @@ Cúcuta, Colombia
 ## 🌐 Contacto
 
 - **Correo:** [mafercorzo1409@gmail.com](mailto:mafercorzo1409@gmail.com)
-- **LinkedIn:** [maria-fernanda-corzo-castro](www.linkedin.com/in/maría-fernanda-corzo-castro-79a37b351)
+- **LinkedIn:** [maria-fernanda-corzo-castro](https://www.linkedin.com/in/mar%C3%ADa-fernanda-corzo-castro-79a37b351/)
 
 ---
